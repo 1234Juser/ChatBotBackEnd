@@ -140,7 +140,7 @@ export class AppService {
   }
 
 /**
-   * 실시간 스트리밍(SSE) RAG 텍스트 생성
+   * 실시간 스트리밍 RAG 텍스트 생성
    */
 async generateTextWithRAGStream(chatRequest: ChatRequest): Promise<Observable<{ data: string }>> {
   this.logger.log(`[Stream] RAG 스트리밍 요청 수신. 세션 ID: ${chatRequest.sessionId}`);
@@ -168,8 +168,8 @@ async generateTextWithRAGStream(chatRequest: ChatRequest): Promise<Observable<{ 
     model: 'gpt-4o',
     messages,
     temperature: 0.2,
-    stream: true, // ★ 실시간 스트리밍 옵션
-    stream_options: { include_usage: true }, // ★ 캐싱 및 토큰 정보 포함 옵션
+    stream: true, //  실시간 스트리밍 옵션
+    stream_options: { include_usage: true }, //  캐싱 및 토큰 정보 포함 옵션
   };
 
   const subject = new Subject<{ data: string }>();
